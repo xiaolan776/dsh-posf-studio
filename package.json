@@ -1,0 +1,39 @@
+{
+  "name": "@local/dsh-posf-studio",
+  "version": "0.1.0",
+  "private": true,
+  "description": "POSF 绘图台 — 给 Harness 的 ProcessOn 拓扑图工作台：导入 .posf/.pos，在画布里查看与编辑矩形/文本/连线，导出回 .posf/.pos 供 ProcessOn 导入，并导出 PNG/SVG。",
+  "type": "module",
+  "icon": "./icon.svg",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "lib",
+    "cordis.patch.yml",
+    "icon.svg",
+    "locale/*.json",
+    "docs"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-sidebar",
+        "@deepseek-ai/dsh-client-ui-layout"
+      ]
+    }
+  }
+}

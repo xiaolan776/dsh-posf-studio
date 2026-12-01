@@ -1,0 +1,10 @@
+# dsh-posf-studio bundle patch: one Host row.
+# The host half imports only node:* builtins and relative files, so this bundle
+# activates through HMR without a restart.
+- insert:
+    - id: posf-studio
+      name: '@local/dsh-posf-studio'
+      config:
+        # Upper bound on a single canvas page written by the studio.
+        maxPageWidth: 20000
+        maxPageHeight: 20000

@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "POSF studio",
+    "description": "Open ProcessOn .posf/.pos diagrams, view and edit rectangles, text and connectors on a canvas, and export back to .posf/.pos for ProcessOn import, plus PNG/SVG.",
+    "detail": "docs/DETAIL.md"
+  }
+}

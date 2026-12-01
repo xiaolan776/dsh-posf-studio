@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "POSF 绘图台",
+    "description": "导入 ProcessOn 的 .posf/.pos 文件，在画布里查看与编辑矩形、文本和连线，导出回 .posf/.pos 供 ProcessOn 导入，也可导出 PNG/SVG。",
+    "detail": "docs/DETAIL.md"
+  }
+}
