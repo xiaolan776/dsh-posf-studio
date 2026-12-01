@@ -33,6 +33,41 @@ DSH 的插件以 bundle 形式安装。任选其一：
 
 完整说明与限制见 [docs/DETAIL.md](docs/DETAIL.md)。
 
+## 在另一台电脑安装
+
+前置：那台机器已装好 DSH，装有 git，并且能访问 GitHub（本仓库是私有的，需要先登录一次：`git credential-manager github login`，或用带 `repo` 权限的 PAT）。
+
+```powershell
+git clone https://github.com/xiaolan776/dsh-posf-studio.git D:\dev\dsh-posf-studio
+```
+
+然后把它装进 DSH，二选一：
+
+- **界面**：打开 **Plugins** → **Add plugin** → 选择 `D:\dev\dsh-posf-studio` 目录；
+- **让 agent 装**：把这个绝对路径交给该机器的 DSH agent，让它调用 `plugin_manager` 的 `install_bundle`。
+
+装完**刷新页面**，侧栏出现「拓扑」入口。本地目录安装是链接方式，所以之后 `git pull` 就是更新，不需要重新安装。
+
+## 继续开发（改代码的循环）
+
+没有构建步骤、没有 npm 依赖，改文件即可。生效范围不同：
+
+| 改动位置 | 生效方式 |
+|---|---|
+| `client.js`（画布 UI、导出、交互） | 刷新页面 |
+| `index.js`（工具、HTTP 路由）、`lib/**`（格式层） | 重启 DSH（已安装包不热替换 JS 模块） |
+| `package.json`、`cordis.patch.yml`、`locale/*`、`icon.svg` | 重新安装，或重启 DSH |
+
+改完先自检语法（DSH 自带 node 也能用）：
+
+```powershell
+node --check client.js
+node --check index.js
+node --check lib/posf.mjs
+```
+
+建议一台机器改、另一台 `git pull` 验证；两边同时改时先 pull 再 push。
+
 ## 已知限制
 
 - 只支持矩形、文本、连线三类元素；图片、泳道、分组、便签不渲染但原样保留。
