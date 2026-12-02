@@ -13,6 +13,7 @@
 import { existsSync, statSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { defineTool } from './lib/define-tool.mjs';
+import { browseDirectory } from './lib/fs-browse.mjs';
 import {
   blankModel,
   containerOf,
@@ -382,12 +383,29 @@ export function apply(ctx, config = {}) {
       return sendJson(res, 200, { model, summary: summarize(model) });
     };
 
+    /** GET /fs?path=…&all=1 — directory listing for the open/save/new dialogs. */
+    const fsBrowse = (req, res) => {
+      if (!isLoopback(req)) return sendJson(res, 403, { error: 'loopback only' });
+      if (req.method !== 'GET') return sendJson(res, 405, { error: 'GET only' });
+      try {
+        const url = new URL(req.url ?? '/', 'http://127.0.0.1');
+        const rawPath = normalizePathInput(url.searchParams.get('path') ?? '');
+        if (rawPath !== '' && !isAbsolutePath(rawPath)) {
+          throw new Error(`目录必须是绝对路径，收到的是「${rawPath}」`);
+        }
+        return sendJson(res, 200, browseDirectory(rawPath, { all: url.searchParams.get('all') === '1' }));
+      } catch (error) {
+        return sendJson(res, 400, { error: String((error && error.message) || error) });
+      }
+    };
+
     webCtx.effect(() => {
       const disposers = [
         webServer.register(route(`${ROUTE_PREFIX}/health`, health)),
         webServer.register(route(`${ROUTE_PREFIX}/load`, load)),
         webServer.register(route(`${ROUTE_PREFIX}/save`, (req, res) => void save(req, res))),
         webServer.register(route(`${ROUTE_PREFIX}/browse`, browse)),
+        webServer.register(route(`${ROUTE_PREFIX}/fs`, fsBrowse)),
         webServer.register(route(`${ROUTE_PREFIX}/new`, (req, res) => void create(req, res))),
       ];
       return () => {
