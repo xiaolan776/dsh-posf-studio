@@ -39,9 +39,13 @@ const parts = FILES.map((name) => {
 const output = parts.join('\n');
 
 const target = join(root, 'client.js');
+// A Windows clone with `core.autocrlf=true` checks this file out with CRLF while
+// the concatenation above is LF, so compare normalized text: the stale check is
+// about content, not line endings.
+const normalizeEol = (text) => text.replace(/\r\n/g, '\n');
 if (process.argv.includes('--check')) {
   const current = readFileSync(target, 'utf8');
-  if (current !== output) {
+  if (normalizeEol(current) !== normalizeEol(output)) {
     console.error('client.js is stale — run: node scripts/build-client.mjs');
     process.exit(1);
   }
